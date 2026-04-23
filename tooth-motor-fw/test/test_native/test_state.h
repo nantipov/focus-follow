@@ -1,0 +1,6 @@
+
+void test_step_mismatch_does_not_occur_on_low_number_of_steps();
+void test_step_mismatch_occurs();
+void test_step_mismatch_occurs_with_negative_direction();
+void test_step_mismatch_does_not_occur();
+void test_step_mismatch_does_not_occur_with_negative_direction();
