@@ -1,4 +1,4 @@
-#if defined(ARDUINO)
+#if defined(ARDUINO) && defined(APP_MOTOR)
 
 #ifndef METAL_H
 #define METAL_H
@@ -72,4 +72,4 @@ class ServerCallBacks : public BLEServerCallbacks {
 
 #endif // METAL_H
 
-#endif // ARDUINO
+#endif // ARDUINO && APP_MOTOR
