@@ -1,5 +1,5 @@
-#ifndef MOTOR_SETTINGS_H_
-#define MOTOR_SETTINGS_H_
+#ifndef MOTOR_APP_SETTINGS_H_
+#define MOTOR_APP_SETTINGS_H_
 
 //todo: move to app
 
@@ -54,10 +54,10 @@
 #define MAX_MOTOR_IDLE_TIME_MS 5000
 
 // max calibration speed (steps/s)
-#define MAX_CALIBRATION_SPEED_STEPS_S STEPS_PER_ROTATION
+#define MAX_CALIBRATION_SPEED_STEPS_S 10000
 
 // max cruise speed (steps/s)
-#define MAX_CRUISE_SPEED_STEPS_S STEPS_PER_ROTATION
+#define MAX_CRUISE_SPEED_STEPS_S 10000
 
 // max acceleration step (steps/s^2)
 #define MAX_ACCELERATION_STEPS_S_2 3000
