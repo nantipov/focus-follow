@@ -2,7 +2,7 @@
 #include <math.h>
 
 #include "motor.h"
-#include "settings.h"
+#include "motor_app_settings.h"
 #include "hardware.h"
 
 Motor::Motor(BoardHardware &hardware, int16_t pinEnable, int16_t pinDirection, int16_t pinStep, State &state) : hardware(hardware), state(state) {

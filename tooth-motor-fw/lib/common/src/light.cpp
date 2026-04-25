@@ -1,7 +1,6 @@
 
 #include "light.h"
 
-#include "settings.h" //todo: remove after testing
 
 Light::Light(LedHardware &hardware, int16_t ledPin, State &state) : hardware(hardware), state(state) {
     this->ledPin = ledPin;

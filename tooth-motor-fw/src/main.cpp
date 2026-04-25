@@ -1,115 +1,17 @@
 #if defined(ARDUINO)
 
-#include <Arduino.h>
-
-#include "settings.h"
-#include "state.h"
-#include "motor.h"
-#include "light.h"
-#include "communication.h"
-#include "routines.h"
-#include "metal.h"
-
-
-namespace {
-  Metal metal;
-  Pixel pixel;
-  Bluetooth bluetooth;
-
-  State state;
-
-  Motor motor(metal, PIN_MOTOR_ENABLE, PIN_MOTOR_DIR, PIN_MOTOR_STEP, state);
-  Light light(pixel, PIN_LED, state);
-  Communication communication(bluetooth);
-}
-
-void readCommunication(State &state, Communication &communication) {
-  switch (communication.getMode()) {
-    case MODE_CALIBRATE:
-      if (state.getRoutine() == Routine::IDLE) {
-        initCalibration(state);
-      }
-      break;
-    case MODE_SET_POSITION:
-      if (state.getRoutine() == Routine::IDLE) {
-        initSteering(state, communication.getPosition());
-      }
-      break;
-    }
-}
-
-void routines(State &state, Communication &communication) {
-  switch (state.getRoutine()) {
-    case Routine::CALIBRATE:
-      calibrate(state);
-      break;
-    case Routine::STEERING:
-      steer(state);
-      break;
-    case Routine::IDLE:
-      communication.setMode(MODE_IDLE);
-      break;
-  }
-}
-
-void illumination(State &state, Communication &communication, Light &light) {
-  if (state.isFailed() || communication.getFailed()) {
-    light.fillRed();
-    light.blink();
-  } else if (state.getRoutine() == Routine::CALIBRATE) {
-    light.fillYellow();
-    light.blink();
-  } else if (state.getRoutine() == Routine::STEERING) {
-    light.fillGreen();
-    light.flat();
-  } else if (!communication.getConnected()) {
-    light.fillBlue();
-    light.blink();
-  } else {
-    light.off();
-  }
-}
-
-void handleHallEffect() {
-  state.flipHallEffect();
-}
-
-void handleMotorFaultLOW() {
-  state.setMotorFault();
-}
-
-void handleMotorFaultHIGH() {
-  state.unsetMotorFault();
-}
+#include "app.h"
 
 void setup() {
-  light.init();
-  motor.init();
-  communication.init();
-
-  metal.pinModeInput(PIN_HALL_EFFECT);
-  metal.pinModeInput(PIN_MOTOR_FAULT);
-
-  metal.attachInterrupt(digitalPinToInterrupt(PIN_HALL_EFFECT), handleHallEffect, CHANGE);
-  metal.attachInterrupt(digitalPinToInterrupt(PIN_MOTOR_FAULT), handleMotorFaultLOW, LOW);
-  metal.attachInterrupt(digitalPinToInterrupt(PIN_MOTOR_FAULT), handleMotorFaultHIGH, HIGH);
-
-  initCalibration(state); // calibrate on startup
+  appInit();
 }
 
 void loop() {
-  // read & decide  
-  readCommunication(state, communication);
-
-  routines(state, communication);
-  illumination(state, communication, light);
-
-  // act & write
-  light.act();
-  motor.act();
+  appMainLoop();
 }
 
-#endif
+#endif // ARDUINO
+
 
 #if !defined(ARDUINO)
 
@@ -118,4 +20,4 @@ int main() {
     return 0;
 }
 
-#endif
+#endif // not ARDUINO

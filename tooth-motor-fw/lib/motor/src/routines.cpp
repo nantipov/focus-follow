@@ -1,6 +1,6 @@
 #include "routines.h"
 #include "routine_types.h"
-#include "settings.h"
+#include "motor_app_settings.h"
 
 
 void initCalibration(State &state) {

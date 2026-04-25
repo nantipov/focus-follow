@@ -1,7 +1,7 @@
 
 #include <math.h>
 #include "state.h"
-#include "settings.h"
+#include "motor_app_settings.h"
 
 
 State::State() {

@@ -1,5 +1,8 @@
-#ifndef SETTINGS_H_
-#define SETTINGS_H_
+#ifndef MOTOR_SETTINGS_H_
+#define MOTOR_SETTINGS_H_
+
+//todo: move to app
+
 
 #pragma once
 

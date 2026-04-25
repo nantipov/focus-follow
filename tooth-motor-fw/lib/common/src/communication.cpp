@@ -1,5 +1,5 @@
 #include "communication.h"
-#include "settings.h"
+
 
 Communication::Communication(CommunicationHardware &hardware) : hardware(hardware) {
     this->hardware = hardware;

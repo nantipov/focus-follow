@@ -1,4 +1,4 @@
-#if defined(ARDUINO)
+#if defined(ARDUINO) && defined(APP_MOTOR)
 
 #include "metal.h"
 
@@ -128,5 +128,5 @@ uint16_t Bluetooth::getPosition() {
 }
 
 
-#endif
+#endif // defined(ARDUINO) && defined(APP_MOTOR)
 
