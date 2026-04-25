@@ -15,6 +15,7 @@ class BoardHardware {
     virtual void pinModeInput(uint8_t pin) = 0;
     virtual void attachInterrupt(uint8_t pin, void (*intRoutine)(void), int mode) = 0;
     virtual void digitalWrite(uint8_t pin, uint8_t val) = 0;
+    virtual uint16_t analogRead(uint8_t pin) = 0;
 
     virtual void delayMicroseconds(uint32_t us) = 0;
     virtual void delay(uint32_t ms) = 0;
@@ -44,6 +45,12 @@ class CommunicationHardware {
     virtual uint8_t getMode() = 0;
     virtual void setMode(uint8_t mode) = 0;
     virtual uint16_t getPosition() = 0;
+};
+
+class DisplayHardware {
+    public:
+
+    virtual void init() = 0;
 };
 
 #endif

@@ -1,7 +1,7 @@
 #if defined(ARDUINO) && defined(APP_MOTOR)
 
-#ifndef METAL_H
-#define METAL_H
+#ifndef MOTOR_METAL_H
+#define MOTOR_METAL_H
 
 #pragma once
 
@@ -15,27 +15,6 @@
 
 #include "hardware.h"
 
-class Metal : public BoardHardware {
-    public:
-    
-    void pinModeOutput(uint8_t pin) override;
-    void pinModeInput(uint8_t pin) override;
-    void attachInterrupt(uint8_t pin, void (*intRoutine)(void), int mode) override;
-    void digitalWrite(uint8_t pin, uint8_t val) override;
-
-    void delayMicroseconds(uint32_t us) override;
-    void delay(uint32_t ms) override;
-    unsigned long millis() override;
-};
-
-class Pixel : public LedHardware {
-    public:
-    void init(int16_t ledPin) override;
-    void rgb(uint8_t r, uint8_t g, uint8_t b) override;
-
-    private:
-    Adafruit_NeoPixel pixel;
-};
 
 class Bluetooth : public CommunicationHardware {
     public:
@@ -70,6 +49,6 @@ class ServerCallBacks : public BLEServerCallbacks {
 };
 
 
-#endif // METAL_H
+#endif // MOTOR_METAL_H
 
 #endif // ARDUINO && APP_MOTOR

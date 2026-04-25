@@ -14,11 +14,7 @@ class Communication {
     bool getConnected();
     bool getFailed();
 
-    uint8_t getMode();
-    void setMode(uint8_t mode);
-    uint16_t getPosition();
-
-    private:
+    protected:
     CommunicationHardware &hardware;
 };
 

@@ -1,51 +1,11 @@
 #if defined(ARDUINO) && defined(APP_MOTOR)
 
-#include "metal.h"
+#include "motor_metal.h"
 
 
 #define BLE_SERVICE_ID        "2679bf40-3f8c-49c2-be71-176210449afb"
 #define BLE_POSITION_CHARACTERISTIC_ID "102432f7-004a-4701-9b9e-69c79de73bc0"
 #define BLE_MODE_CHARACTERISTIC_ID "311a1878-0013-4366-99cf-1b9ed48d1f80"
-
-
-void Metal::pinModeOutput(uint8_t pin) {
-    ::pinMode(pin, OUTPUT);
-}
-
-void Metal::pinModeInput(uint8_t pin) {
-    ::pinMode(pin, INPUT);
-}
-
-void Metal::attachInterrupt(uint8_t pin, void (*intRoutine)(void), int mode) {
-    ::attachInterrupt(digitalPinToInterrupt(pin), intRoutine, mode);
-}
-
-void Metal::digitalWrite(uint8_t pin, uint8_t val) {
-    ::digitalWrite(pin, val);
-}
-
-void Metal::delayMicroseconds(uint32_t us) {
-    ::delayMicroseconds(us);
-}
-
-void Metal::delay(uint32_t ms) {
-    ::delay(ms);
-}
-
-unsigned long Metal::millis() {
-    return ::millis();
-}
-
-void Pixel::init(int16_t ledPin) {
-    this->pixel = Adafruit_NeoPixel(1, ledPin, NEO_RGB + NEO_KHZ800);
-    this->pixel.begin();
-    this->pixel.setBrightness(20);
-}
-
-void Pixel::rgb(uint8_t r, uint8_t g, uint8_t b) {
-    this->pixel.setPixelColor(0, this->pixel.Color(r, g, b));
-    this->pixel.show();
-}
 
 
 ServerCallBacks::ServerCallBacks(Bluetooth &bluetooth) : bluetooth(bluetooth) {

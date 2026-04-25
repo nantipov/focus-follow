@@ -17,14 +17,3 @@ bool Communication::getFailed() {
     return this->hardware.isFailed();
 }
 
-uint8_t Communication::getMode() {
-    return this->hardware.getMode();
-}
-
-void Communication::setMode(uint8_t mode) {
-    this->hardware.setMode(mode);
-}
-
-uint16_t Communication::getPosition() {
-    return this->hardware.getPosition();
-}

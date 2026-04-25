@@ -8,9 +8,10 @@
 #include "state.h"
 #include "motor.h"
 #include "light.h"
-#include "communication.h"
+#include "motor_communication.h"
 #include "routines.h"
-#include "metal.h"
+#include "../common/common_metal.h"
+#include "motor_metal.h"
 
 
 namespace {
@@ -22,10 +23,10 @@ namespace {
 
   Motor motor(metal, PIN_MOTOR_ENABLE, PIN_MOTOR_DIR, PIN_MOTOR_STEP, state);
   Light light(pixel, PIN_LED, state);
-  Communication communication(bluetooth);
+  MotorCommunication communication(bluetooth);
 }
 
-void readCommunication(State &state, Communication &communication) {
+void readCommunication(State &state, MotorCommunication &communication) {
   switch (communication.getMode()) {
     case MODE_CALIBRATE:
       if (state.getRoutine() != Routine::CALIBRATE) {
@@ -40,7 +41,7 @@ void readCommunication(State &state, Communication &communication) {
     }
 }
 
-void routines(State &state, Communication &communication) {
+void routines(State &state, MotorCommunication &communication) {
   switch (state.getRoutine()) {
     case Routine::CALIBRATE:
       calibrate(state);
@@ -54,7 +55,7 @@ void routines(State &state, Communication &communication) {
   }
 }
 
-void illumination(State &state, Communication &communication, Light &light) {
+void illumination(State &state, MotorCommunication &communication, Light &light) {
   if (state.isFailed() || communication.getFailed()) {
     light.fillRed();
     light.blink();
